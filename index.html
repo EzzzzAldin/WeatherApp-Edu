@@ -3,49 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Moonfall Weather</title>
+    <title>Weather App</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="bgLayer" class="bg-layer night-normal"></div>
-    <div class="overlay"></div>
-
-    <div class="petals" aria-hidden="true">
-      <span></span><span></span><span></span><span></span> <span></span
-      ><span></span><span></span><span></span>
-    </div>
-
+    <div id="bgLayer" class="bg-layer night-normal" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
     <main class="page">
-      <header class="site-header">
-        <h1 class="site-title">Moonfall Weather</h1>
-        <p class="site-subtitle">Check the weather, anywhere.</p>
-      </header>
-
-      <form id="searchForm" class="search-form">
-        <input
-          type="text"
-          id="cityInput"
-          class="search-input"
-          placeholder="Enter a city name..."
-          autocomplete="off"
-        />
-        <button type="submit" id="searchBtn" class="search-btn">Search</button>
-      </form>
-
-      <section id="resultCard" class="result-card" hidden>
-        <p class="result-city" id="resultCity">City, Country</p>
-        <p class="result-temp" id="resultTemp">--°C</p>
-        <p class="result-condition" id="resultCondition">Condition</p>
+      <section class="weather-card" aria-label="Weather search">
+        <header class="card-header">
+          <h1>Weather App</h1>
+        </header>
+        <form id="searchForm" class="search-form">
+          <label class="sr-only" for="cityInput">City name</label>
+          <input
+            type="text"
+            id="cityInput"
+            class="search-input"
+            placeholder="Enter a city name"
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn" class="search-btn">
+            Search
+          </button>
+        </form>
+        <section id="resultCard" class="result-card" hidden>
+          <div>
+            <p class="result-city" id="resultCity">City, Country</p>
+            <p class="result-condition" id="resultCondition">Condition</p>
+          </div>
+          <p class="result-temp" id="resultTemp">--°C</p>
+        </section>
+        <p id="statusText" class="status-text" role="status" aria-live="polite">
+          Try Cairo, Tokyo, or London.
+        </p>
       </section>
-
-      <p id="statusText" class="status-text"></p>
     </main>
-
-    <script src="main.js"></script>
   </body>
 </html>
